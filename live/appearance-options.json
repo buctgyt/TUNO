@@ -1,0 +1,6 @@
+{
+  "theme": {"dark":"录音室深色","light":"清爽浅色","system":"跟随系统","warm":"温暖浅色","blue":"清新蓝色"},
+  "accent": {"teal":"青绿","blue":"蓝色","purple":"紫色","coral":"珊瑚色"},
+  "density": {"comfortable":"舒适","compact":"紧凑"},
+  "curves": {"default":"默认","soft":"柔和","high":"高对比"}
+}

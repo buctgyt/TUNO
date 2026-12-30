@@ -1,0 +1,15 @@
+{
+  "name": "UVR_MDXNET_1_9703",
+  "filename": "UVR_MDXNET_1_9703.onnx",
+  "url": "https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR_MDXNET_1_9703.onnx",
+  "size": 29704436,
+  "sha256": "229ad3bb96a037e89d8ed86732d6d3675856e6a07c3e3f02896eac01ec7ee4be",
+  "author": "Ultimate Vocal Remover (UVR), Anjok07, aufr33 and contributors; MDX-Net architecture by KUIELab",
+  "license": "MIT",
+  "rate": 44100,
+  "nfft": 6144,
+  "hop": 1024,
+  "bins": 2048,
+  "frames": 256,
+  "compensate": 1.03
+}

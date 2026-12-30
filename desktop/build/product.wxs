@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+<Product Id="*" Name="TUNO" Language="1033" Version="@VERSION@" Manufacturer="TUNO" UpgradeCode="B406CD47-F341-42DC-BDF5-F22A874ADE19">
+  <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Platform="x64"/>
+  <MajorUpgrade AllowSameVersionUpgrades="yes" Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer version of TUNO is already installed."/>
+  <MediaTemplate EmbedCab="yes" CompressionLevel="medium"/>
+  <Icon Id="TunoIcon.ico" SourceFile="@ICON@"/>
+  <Property Id="ARPPRODUCTICON" Value="TunoIcon.ico"/>
+  <Directory Id="TARGETDIR" Name="SourceDir">
+    <Directory Id="DesktopFolder"><Directory Id="TUNODESKTOP" Name="."/></Directory>
+    <Directory Id="ProgramMenuFolder"><Directory Id="TUNOMENU" Name="."/></Directory>
+    <Directory Id="LocalAppDataFolder"><Directory Id="TunoPrograms" Name="Programs"><Directory Id="INSTALLDIR" Name="TUNO">
+      @FILES@
+      <Component Id="Shortcuts" Guid="9C1E0B35-8887-42D6-A2AC-2B05BE0E98A3">
+        <Shortcut Id="DesktopLink" Directory="TUNODESKTOP" Name="TUNO" Target="[INSTALLDIR]TUNO.exe" WorkingDirectory="INSTALLDIR" Icon="TunoIcon.ico"/>
+        <Shortcut Id="MenuLink" Directory="TUNOMENU" Name="TUNO" Target="[INSTALLDIR]TUNO.exe" WorkingDirectory="INSTALLDIR" Icon="TunoIcon.ico"/>
+        <RegistryValue Root="HKCU" Key="Software\TUNO\Desktop" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </Directory></Directory></Directory>
+  </Directory>
+  <Feature Id="TunoDesktop" Title="TUNO" Level="1"><ComponentRef Id="Shortcuts"/>@COMPONENTS@</Feature>
+  <UI>
+    <TextStyle Id="TunoFont" FaceName="Segoe UI" Size="9"/>
+    <Property Id="DefaultUIFont" Value="TunoFont"/>
+    <Dialog Id="TunoWelcome" Width="315" Height="130" Title="TUNO Setup">
+      <Control Id="Title" Type="Text" X="18" Y="14" Width="275" Height="20" Text="Install TUNO @VERSION@"/>
+      <Control Id="Description" Type="Text" X="18" Y="40" Width="275" Height="40" Text="Install for this Windows account and create Desktop and Start menu shortcuts. Your music and practice sessions are stored separately."/>
+      <Control Id="Install" Type="PushButton" X="148" Y="98" Width="70" Height="20" Default="yes" Text="Install"><Publish Event="EndDialog" Value="Return">1</Publish></Control>
+      <Control Id="Cancel" Type="PushButton" X="225" Y="98" Width="70" Height="20" Cancel="yes" Text="Cancel"><Publish Event="EndDialog" Value="Exit">1</Publish></Control>
+    </Dialog>
+    <DialogRef Id="ProgressDlg"/>
+    <DialogRef Id="ExitDialog"/>
+    <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return">1</Publish>
+    <InstallUISequence>
+      <Show Dialog="TunoWelcome" After="CostFinalize">NOT Installed</Show>
+      <Show Dialog="ProgressDlg" Before="ExecuteAction">1</Show>
+      <Show Dialog="ExitDialog" OnExit="success">1</Show>
+    </InstallUISequence>
+  </UI>
+  <UIRef Id="WixUI_Common"/>
+</Product>
+</Wix>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f8f7" />
+    <title>TUNO · 实时音高监测</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="shell header-inner">
+        <div class="brand" aria-label="TUNO · See your voice.">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 17h5l4-11 5 21 5-18 4 8h5"/></svg>
+          <span class="brand-type"><b>TUNO</b><span class="wordmark">See your voice.</span></span>
+        </div>
+        <span class="local"><i></i> 本地音频处理</span>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="title-row">
+        <div>
+          <p class="eyebrow">LIVE MONITOR</p>
+          <h1>实时音高监测</h1>
+        </div>
+        <span class="mode">自由监测</span>
+      </div>
+      <div class="readings">
+        <section class="panel current">
+          <h2><span class="dot"></span>当前音符</h2>
+          <div id="note" class="note" aria-label="当前音符">—</div>
+          <div class="freq"><span id="hz">—</span><small>Hz</small></div>
+        </section>
+        <section class="panel tuning">
+          <div class="section-head">
+            <h2>音准偏差</h2>
+            <span class="tag">A4 = 440 Hz</span>
+          </div>
+          <div class="deviation">
+            <strong id="cents">—</strong><small>cents</small
+            ><span id="direction"></span>
+          </div>
+          <div class="scale" aria-label="相对最近标准音的偏差">
+            <div class="zone"></div>
+            <i id="needle" hidden></i>
+          </div>
+          <div class="scale-label">
+            <span>−50</span><span>−25</span><span>0</span><span>+25</span
+            ><span>+50</span>
+          </div>
+        </section>
+      </div>
+      <section class="panel history">
+        <div class="section-head">
+          <h2>音高轨迹</h2>
+          <span class="legend"><i></i> 实际音高 <b>·</b> 最近 8 秒</span>
+        </div>
+        <div class="plot">
+          <canvas
+            id="pitch-graph"
+            aria-label="最近八秒的实测音高，纵轴为十二平均律音名"
+          ></canvas>
+        </div>
+      </section>
+      <section class="panel controls">
+        <div class="inputs">
+          <label>音频来源<select id="input-source">
+            <option value="microphone">Microphone · 麦克风</option>
+            <option value="system" disabled>System Audio · Windows 桌面版</option>
+            <option value="practice" disabled>Practice · 双路练唱</option>
+          </select></label>
+          <label
+            >输入设备<select id="devices">
+              <option value="">系统默认麦克风</option>
+            </select></label
+          ><label
+            >检测灵敏度<select id="sensitivity">
+              <option value="0.95">低</option>
+              <option value="0.90" selected>标准</option>
+              <option value="0.80">高</option>
+            </select></label
+          >
+        </div>
+        <div class="transport">
+          <button id="start" class="primary"><span>▶</span> <b>开始</b></button
+          ><button id="pause" disabled><span>Ⅱ</span> 暂停</button
+          ><button id="stop" disabled><span>▪</span> 停止</button>
+        </div>
+      </section>
+      <section class="practice" id="practice" hidden aria-label="双路练唱">
+        <div class="practice-channels">
+          <article class="panel lane" id="lane-system">
+            <div class="section-head"><h2>系统伴奏</h2><div><button type="button" class="lane-pause" hidden>暂停</button> <button type="button" class="lane-toggle">连接</button></div></div>
+            <output class="lane-pitch">—</output>
+            <div class="lane-meta"><meter min="-65" max="0" value="-65" aria-label="系统电平 dBFS"></meter><span class="lane-state" role="status">待连接</span></div>
+          </article>
+          <article class="panel lane" id="lane-microphone">
+            <div class="section-head"><h2>我的演唱</h2><div><button type="button" class="lane-pause" hidden>暂停</button> <button type="button" class="lane-toggle">连接</button></div></div>
+            <output class="lane-pitch">—</output>
+            <div class="lane-meta"><meter min="-65" max="0" value="-65" aria-label="麦克风电平 dBFS"></meter><span class="lane-state" role="status">待连接</span></div>
+          </article>
+        </div>
+        <div class="panel practice-chart">
+          <div class="section-head"><h2>双路音高</h2><span class="tag">最近 8 秒</span></div>
+          <div class="practice-legend"><span>我的演唱</span><span>系统候选</span></div>
+          <canvas id="practice-chart" aria-label="双路共用时间轴，实线为麦克风，虚线为系统候选"></canvas>
+          <div id="practice-track-picker"></div>
+          <div class="practice-calibration"><label>麦克风时间偏移 <input id="mic-offset" type="number" min="-500" max="500" step="1" value="0"> ms</label><span>负值向左移，正值向右移</span></div>
+        </div>
+        <p class="practice-hint">请通过耳机播放伴奏，减少麦克风串音。系统候选来自播放混音。</p>
+        <div class="practice-diagnostics panel">
+          <label>诊断场景 <select id="diagnostic-scene"></select></label>
+          <button type="button" id="check-loopback">仅检查回环输入</button>
+          <button type="button" id="diagnose">开始诊断</button>
+          <button type="button" id="diagnostic-export" disabled>导出 JSON</button>
+          <span id="diagnostic-state" role="status"></span>
+        </div>
+      </section>
+      <aside id="system-info" hidden><strong>SYSTEM AUDIO · WINDOWS LOOPBACK</strong>
+        当前分析的是系统混音中的主要音高，不保证一定来自人声。
+      </aside>
+      <div class="status-row">
+        <span id="status" role="status">麦克风待连接</span
+        ><span id="level-label">输入电平</span><span class="meter" aria-label="输入电平"><i></i></span
+        ><span id="rate"></span><span id="detail"></span>
+      </div>
+      <section id="spectrum-panel" class="panel spectrum-panel" hidden aria-labelledby="spectrum-title">
+        <div class="section-head">
+          <h2 id="spectrum-title">Spectrum <span>实时频谱</span></h2>
+          <span class="tag">频率 Hz · 幅度 dBFS</span>
+        </div>
+        <div class="spectrum-layout">
+          <div class="spectrum-plot">
+            <canvas id="spectrum-graph" aria-label="系统混音频谱，对数频率轴，幅度单位 dBFS"></canvas>
+            <div class="peak-strip"><strong>主要峰值</strong><ul id="spectrum-peaks"></ul></div>
+          </div>
+          <div class="candidate-panel">
+            <h3>Top 3 音高候选 <small>实验性</small></h3>
+            <div id="candidate-status">等待输入</div>
+            <ol id="spectrum-candidates" aria-label="最多三个候选及支持评分（满分 100）"></ol>
+          </div>
+        </div>
+        <div class="tracks">
+          <div class="section-head">
+            <h3>候选轨迹</h3>
+            <span class="tag">最近 8 秒 · Hz</span>
+          </div>
+          <canvas id="track-graph" aria-label="候选轨迹，横轴为音频时间，缺测处断线"></canvas>
+          <div id="track-choices" role="group" aria-label="选择并固定轨迹"></div>
+          <div class="track-selection"><span id="track-selection">选择轨迹可固定查看</span>
+            <button type="button" id="unpin-track" hidden>取消固定</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

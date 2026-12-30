@@ -1,0 +1,332 @@
+/* Desktop studio. Theme roles remain shared with the canvas renderers. */
+:root[data-theme=dark] {
+  --bg:#101115; --surface:#1b1c23; --ink:#f4f5f8; --muted:#a2a6b5;
+  --line:#32343d; --grid:#272932; --teal:#61e7c2; --on-accent:#0b1c1b;
+  --voice-default:#61e7c2; --ref-default:#b7a0ff; --success:#75e7b6;
+}
+body[data-page] {
+  --radius:10px; --edge:color-mix(in srgb,var(--line) 74%,transparent);
+  --raised:color-mix(in srgb,var(--surface) 94%,var(--ink));
+  --quiet:color-mix(in srgb,var(--surface) 52%,var(--bg));
+  --air:clamp(14px,2.2vw,28px);
+  padding-bottom:18px;
+}
+:root[data-density=compact] body[data-page] {--air:12px}
+body[data-page] .shell {width:min(1104px,calc(100% - clamp(32px,10vw,128px)))}
+body[data-page] header {background:var(--bg);border-bottom:1px solid var(--edge)}
+body[data-page] .header-inner {min-height:72px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;padding:10px 0}
+body[data-page] .brand-type b {font-size:24px;letter-spacing:-.045em}
+body[data-page] .brand-mark {width:36px;height:36px;stroke-width:2.8}
+body[data-page] .brand-type .wordmark {display:none}
+body[data-page] [data-icon] {display:inline-grid;place-items:center;flex:none;margin:0}
+[data-icon] svg {height:18px;width:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+body[data-page] button {transition:background-color .16s,border-color .16s;min-height:36px}
+body[data-page] button:not(:disabled):hover {filter:none;border-color:var(--muted)}
+body[data-page] :is(button.primary,#take-start,#draft-save,#auto-mix,[data-auto],#music-import) {
+  background:var(--accent);color:var(--on-accent);border:1px solid transparent;font-weight:650
+}
+body[data-page] :is(button.primary,#take-start,#draft-save,#auto-mix,[data-auto],#music-import):enabled:hover {filter:brightness(1.09)}
+body[data-page] .workspace-nav {width:auto;flex-wrap:nowrap;gap:5px}
+body[data-page] .workspace-nav button,#studio-settings,#nav-back {
+  display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--muted);
+  font-size:14px;font-weight:500;padding:10px 16px
+}
+body[data-page] .workspace-nav button[aria-current] {color:var(--accent);background:var(--selected);font-weight:600}
+body[data-page] .workspace-nav button:hover,#studio-settings:hover,#nav-back:hover {color:var(--ink);background:var(--raised)}
+#studio-settings {justify-self:end;padding:10px;border:1px solid var(--line);border-radius:50%}
+#studio-settings svg {width:19px;height:19px}
+#nav-back {font-size:13px;padding:6px 0;margin-top:12px}
+#home-page {position:relative}
+body[data-page] :is(#home-page,#tools-page) .page-intro,body[data-page] main .title-row {margin:clamp(24px,4vh,42px) 0 22px}
+body[data-page] :is(#home-page,#tools-page,main,#sessions-page) h1 {
+  font:650 clamp(24px,2.65vw,32px)/1.32 var(--sans);letter-spacing:-.025em
+}
+#home-page .destinations {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border:none;margin:0}
+#home-page .ordinal {display:none}
+#home-page .destination {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;overflow:hidden;
+  height:100%;min-height:155px;padding:20px 22px;gap:6px;box-shadow:none;
+  border-radius:18px;border:1px solid var(--edge);background:var(--surface);color:var(--ink)
+}
+#home-page .destination:is(:hover,:focus-visible) {background:var(--raised);border-color:color-mix(in srgb,var(--tile,var(--accent)) 50%,var(--line))}
+#home-page .destination strong {font-size:18px;letter-spacing:0;line-height:1.45}
+#home-page .destination small {font-size:13px;line-height:1.55}
+#home-page .destination > [data-icon]:not(.corner) {
+  color:var(--tile,var(--accent));background:color-mix(in srgb,currentColor 12%,transparent);
+  padding:10px;border-radius:12px;margin:0 0 7px
+}
+#home-page .destination > [data-icon] svg {width:21px;height:21px}
+#home-page .corner {position:absolute;top:22px;right:20px;color:var(--muted)}
+#home-page .destination:hover .corner {color:var(--tile,var(--accent))}
+#home-page [data-go=solo] {--tile:#df7351}
+#home-page [data-go=file] {--tile:#835bcc}
+[data-theme=dark] #home-page [data-go=solo] {--tile:#ffab86}
+[data-theme=dark] #home-page [data-go=file] {--tile:#b9a0ff}
+#home-page .more-tools {position:absolute;right:0;top:0}
+#home-page .more-tools .destination {
+  min-height:36px;flex-direction:row;align-items:center;color:var(--muted);gap:7px;
+  font-size:13px;padding:7px 12px;background:transparent;border-radius:10px
+}
+#home-page .more-tools .destination [data-icon] {background:none;padding:0;margin:0;color:inherit}
+#home-page .more-tools .destination svg {width:16px;height:16px}
+#home-page .featured {grid-column:1/-1;grid-row:1}
+#home-page .featured .destination {
+  isolation:isolate;gap:9px;padding:clamp(24px,3.3vw,42px);color:white;
+  background:radial-gradient(ellipse at 94% 65%,#453a7799,transparent 44%),
+    radial-gradient(ellipse at 49% 48%,#0d544d78,transparent 49%),linear-gradient(114deg,#142e2e,#111c28 57%,#211e3c);
+  border-color:#31514e;min-height:clamp(222px,28vh,300px);border-radius:22px
+}
+#home-page .featured .destination:hover {border-color:#6bdbbf}
+.ribbon {position:absolute;inset:0 0 0 30%;mask-image:linear-gradient(90deg,transparent,#000 36%);z-index:-1;margin:0}
+.ribbon svg {width:100%;height:100%;display:block}
+.source-label,.enter-session {display:inline-flex;align-items:center;gap:8px;letter-spacing:.02em;font-size:13px}
+.source-label {color:#7debd1;font-weight:500}
+#home-page .featured strong {font-size:clamp(30px,3.4vw,45px);line-height:1.3;letter-spacing:-.03em;color:white}
+#home-page .featured small {color:#c2d7da;font-size:14px;max-width:46%}
+.enter-session {background:#65eac4;color:#0b2623;padding:12px 22px;border-radius:24px;margin-top:14px;font-weight:650;font-size:15px}
+.featured button:hover .enter-session {background:#9cf7df}
+.recent {margin-top:clamp(22px,4vh,40px)}
+.recent .section-head {margin-bottom:12px}
+.recent h2 {font-size:20px}
+#home-page .recent .section-head button {color:var(--muted);border:0;background:none;font-size:13px;display:flex;align-items:center;gap:4px;padding:0}
+#home-page .recent .section-head button:hover {color:var(--accent)}
+.recent .section-head svg {width:14px}
+#first-take,#recent-takes:not(:empty),#session-cards,.tool-list {
+  background:var(--quiet);border:1px solid var(--edge);border-radius:16px
+}
+#first-take {display:flex;align-items:center;gap:16px;padding:20px 24px}
+#first-take > [data-icon],#recent-takes button > span {
+  display:grid;place-items:center;background:var(--raised);color:var(--muted);width:44px;height:44px;border-radius:12px
+}
+#first-take strong {font-size:15px}
+#first-take small {display:block;margin-top:4px;color:var(--muted);font-size:13px}
+#first-take button {margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:500}
+#recent-takes button {display:flex;align-items:center;gap:16px;border:0;background:none;width:100%;padding:13px 20px}
+#recent-takes button:hover {background:var(--selected)}
+#recent-takes strong {white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left}
+#recent-takes button > span {color:var(--accent);background:var(--selected);font-size:11px;width:36px;height:36px;flex:none}
+#recent-takes button+button {border-top:1px solid var(--edge)}
+#recent-takes time {margin-left:auto;font-size:13px;color:var(--muted);font-weight:400}
+#recent-takes small {font:14px var(--mono);min-width:54px;text-align:right}
+
+/* Monitor, recording and mix surfaces */
+body[data-page] :is(.current,.tuning,.history,.controls,#sing-devices,#singing-instrument,
+  #draft-review,#file-config,#replay-wave,#recording-mix,.vocal-summary>div,.demo-body) {
+  background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:var(--air);min-width:0
+}
+body[data-page] :is(.controls,.current,.tuning) {align-self:stretch}
+body[data-page] :is(#note,#sing-note) {font-family:var(--sans);font-weight:650;letter-spacing:-.04em;color:var(--voice)}
+body[data-page] :is(input,select):not([type=range],[type=checkbox],[type=radio]) {background:var(--quiet);border-color:var(--line);color:var(--ink);max-width:100%}
+body[data-page] :is(.studio-record,.mix-toolbar,.studio-play) {align-items:center}
+body[data-page] #sing-devices {padding:16px var(--air);gap:16px 38px}
+#step-mic {min-width:0}
+#sing-devices .sing-inputs {gap:28px}
+#sing-devices .sing-inputs b {font-weight:500}
+#sing-devices .sing-inputs b:before {content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:0 6px 2px 0;opacity:.65}
+body[data-page] #singing-instrument {
+  background:var(--quiet);
+  padding:18px var(--air)
+}
+#studio:is([data-phase=idle],[data-phase=arming]) #sing-empty {
+  text-align:center;min-height:clamp(115px,20vh,208px);padding:26px 0;display:grid;place-content:center;gap:15px;
+  background:linear-gradient(var(--grid) 1px,transparent 1px) center/100% 30px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) center/56px 100%;
+  mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)
+}
+#sing-empty [data-icon] {justify-self:center;color:var(--accent);width:50px;height:50px;border-radius:50%;background:var(--selected)}
+#sing-empty svg {width:25px;height:25px}
+body[data-page] #singing-chart {border-radius:10px;background:var(--quiet)}
+body[data-page] .studio-record {justify-content:center;gap:12px;margin-top:6px}
+body[data-page] .studio-record button {border-radius:24px;min-height:44px;padding-inline:24px;font-size:15px}
+#take-start:before,#take-end:before {content:'';width:11px;height:11px;background:currentColor;display:inline-block;border-radius:50%;margin-right:8px}
+body[data-page] #take-end {color:var(--error);border-color:var(--error)}
+#take-end:before {border-radius:2px}
+#sing-headphones,#studio-status,#check-meter {text-align:center;justify-content:center}
+#check-meter progress {max-width:240px}
+#studio:is([data-phase=review],[data-phase=saving]) #draft-review {display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 18px}
+#draft-duration {margin:0;color:var(--muted);font-size:13px}
+#draft-tracks {grid-column:1/-1;min-width:0;gap:14px}
+#draft-tracks canvas,#replay-wave canvas {border-radius:9px;background:var(--bg)}
+#draft-review .actions {padding:10px 0 0;margin:0;border:0}
+#draft-review #draft-wav-export {justify-content:end}
+#draft-review .actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+body[data-page] #draft-review h2 {font-size:18px}
+body[data-page] #recording-mix > summary {color:var(--ink);font-size:16px}
+#draft-review .mix-seek [data-time] {color:var(--muted)}
+body[data-page] :is(.voice-balance,.mix-seek,.recording-transport) input[type=range] {
+  appearance:none;cursor:pointer;height:18px;background:transparent;border:0;min-width:0;padding:0
+}
+body[data-page] :is(.voice-balance,.mix-seek,.recording-transport) input::-webkit-slider-runnable-track {
+  height:5px;border-radius:5px;background:color-mix(in srgb,var(--muted) 35%,var(--surface))
+}
+body[data-page] .voice-balance input::-webkit-slider-runnable-track {
+  background:linear-gradient(90deg,var(--reference),var(--line) 49.5%,var(--muted) 50%,var(--line) 50.5%,var(--voice))
+}
+body[data-page] :is(.voice-balance,.mix-seek,.recording-transport) input::-webkit-slider-thumb {
+  appearance:none;width:16px;height:16px;margin-top:-5.5px;border-radius:50%;background:var(--accent);
+  border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)
+}
+body[data-page] .voice-balance input::-webkit-slider-thumb {background:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+body[data-page] .voice-balance label {font-weight:600}
+.voice-balance div span:first-child {color:var(--reference)}
+.voice-balance div span:last-child {color:var(--voice)}
+@media(min-width:800px){
+  #draft-tracks:has(.mix-toolbar) {grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);column-gap:24px;row-gap:10px;align-items:center}
+  #draft-tracks :is(canvas,.mix-seek,[role=status],details[open]) {grid-column:1/-1}
+  #draft-tracks canvas {grid-row:1}
+  #draft-tracks .mix-seek {grid-row:2}
+  #draft-tracks .mix-toolbar {grid-row:3}
+  #draft-tracks [data-spatial-controls] {grid-row:4;grid-column:1}
+  #draft-tracks [data-balance] {grid-area:3/2/5/3}
+  #draft-tracks .mix-toolbar,#draft-tracks [data-spatial-controls] {gap:10px}
+  #draft-tracks .mix-toolbar label {flex:1}
+  #draft-tracks [data-spatial-controls] label {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  #draft-tracks [data-spatial-controls] :is(select,input) {flex:1}
+  #draft-tracks [data-spatial-controls]:has(details[open]) {grid-column:1/-1;grid-row:auto}
+  #draft-tracks > details {border-top:1px solid var(--edge);padding-top:6px}
+  #draft-review .actions {margin-top:0;padding-top:0}
+  #draft-tracks .mix-seek {padding-block:5px}
+}
+
+#draft-review h2,.recording-title h1 {font-weight:600}
+#draft-tracks [role=status],#auto-mix-result:not(:empty),#mix-edit-status:not(:empty) {font-size:13px;line-height:1.55;color:var(--muted)}
+body[data-page] .history {padding:4px 10px 12px}
+body[data-page] .controls {padding:14px 20px}
+body[data-page] :is(.current,.tuning) {padding:16px 22px}
+body[data-page] #take-clock {margin:0 0 0 6px}
+#draft-tracks .mix-seek {background:var(--quiet);border-radius:12px;padding:9px 12px}
+body[data-page] :is(#session-play,[data-play]) {border-radius:24px;min-width:78px;background:var(--accent);color:var(--on-accent);border:0}
+body[data-page] :is(#auto-mix,[data-auto]):before {content:'✦';margin-right:7px;font-size:16px}
+body[data-page] :is(#auto-mix,[data-auto]) {padding:10px 18px;border-radius:12px}
+body[data-page] .mix-toolbar {gap:16px;align-items:end}
+body[data-page] .mix-toolbar label {display:grid;gap:5px;color:var(--muted);font-size:12px}
+body[data-page] .mix-toolbar select {min-height:38px;min-width:154px}
+body[data-page] .voice-balance {border:1px solid var(--edge);padding:16px 20px;margin:6px 0;background:var(--quiet);border-radius:12px}
+body[data-page] .voice-balance label {color:var(--ink);font-size:15px}
+body[data-page] .voice-balance output {font-family:var(--mono)}
+body[data-page] :is(#recording-mix,#draft-review) summary {font-size:14px;color:var(--muted);font-weight:500;cursor:pointer}
+#recording-mix > summary {font-size:16px;color:var(--ink);padding:0;font-weight:600}
+#simple-mix {margin-top:16px}
+#session-cards .session-tile {margin:0;border-top:0}
+#session-cards .session-tile + .session-tile {border-top:1px solid var(--edge)}
+#session-cards .recording-row {padding:19px 14px}
+#session-cards .recording-row strong:before {content:'▶';margin-right:16px;color:var(--accent);font-size:12px}
+#session-cards .recording-row:hover {border-radius:12px}
+#sessions-page {max-width:none;margin:24px auto}
+#sessions-page .studio-panel {border-top:0;padding-top:0}
+.archive-empty {padding:22px;color:var(--muted);font-size:14px}
+#tools-page .tool-list button {padding:22px 26px;border-radius:14px}
+#tools-page .tool-list button:last-child {border-bottom:0}
+#help-page {padding:26px;border-radius:20px}
+#help-page::backdrop {backdrop-filter:blur(7px)}
+#help-page summary {cursor:pointer}
+body[data-page] #help-page h3 {font-size:16px;margin:21px 0 6px}
+body[data-page] #help-page p {margin:0 0 10px}
+body[data-page] .studio-panel :is(select,input) {min-width:0}
+body[data-page] .studio-panel :is(label,details) {min-width:0;max-width:100%}
+@media(max-width:780px){
+  body[data-page] .shell {width:calc(100% - 32px)}
+  body[data-page] .header-inner {min-height:60px}
+  body[data-page] .workspace-nav button {padding:9px 10px}
+  #home-page .destinations {gap:10px}
+  #home-page .destination {padding:16px;justify-content:start}
+  #home-page .featured .destination {padding:24px}
+  #home-page .destination strong {font-size:16px}
+  #home-page .destination small {font-size:12px}
+  #studio:is([data-phase=review],[data-phase=saving]) #draft-review {grid-template-columns:minmax(0,1fr)}
+  #draft-review #draft-wav-export {justify-content:start}
+}
+@media(max-width:620px){
+  #home-page .featured .destination strong {font-size:26px}
+  body[data-page] .brand-type b {font-size:18px}
+  body[data-page] .brand-mark {width:25px}
+  body[data-page] .workspace-nav {gap:0}
+  body[data-page] .workspace-nav button {font-size:13px;padding:8px}
+  body[data-page] .workspace-nav [data-icon] {display:none}
+  #studio-settings {padding:7px;min-height:32px}
+  #home-page .destinations {grid-template-columns:minmax(0,1fr)}
+  #home-page .destination {min-height:78px;border-radius:14px;display:grid;grid-template-columns:44px 1fr 20px;gap:2px 12px;align-items:center}
+  #home-page .destination > [data-icon]:not(.corner) {margin:0;grid-area:1/1/3/2}
+  #home-page .destination :is(strong,small) {grid-column:2}
+  #home-page .corner {top:calc(50% - 10px);right:15px}
+  #home-page .featured .destination {display:flex;min-height:206px;padding:20px;align-items:start}
+  #home-page .featured small {max-width:61%;font-size:13px}
+  .ribbon {left:50%;opacity:.75}
+  .enter-session {font-size:14px;padding:10px 16px;margin-top:6px}
+  #home-page .more-tools .destination {display:flex;min-height:32px}
+  #first-take {padding:14px;gap:10px}
+  #first-take > [data-icon],#recent-takes time {display:none}
+  #first-take button {font-size:12px;padding:9px}
+  #recent-takes small {margin-left:auto}
+  #sing-devices .sing-inputs {gap:14px}
+  #studio:is([data-phase=idle],[data-phase=arming]) #sing-empty {mask-image:none;font-size:12px}
+  body[data-page] .studio-record button {font-size:13px;min-height:40px;padding-inline:14px}
+  body[data-page] .mix-toolbar {gap:8px}
+  body[data-page] .mix-toolbar select {min-width:110px}
+  #draft-review .actions {gap:6px;flex-wrap:wrap}
+}
+@media(max-width:410px){
+  body[data-page] .header-inner {gap:4px}
+  body[data-page] .brand-mark {display:none}
+  body[data-page] .workspace-nav button {padding:7px}
+  #home-page h1 {font-size:22px}
+}
+@media(max-height:685px),(max-width:700px){
+  body[data-page] .header-inner {min-height:52px;padding-block:6px}
+  body[data-page] main .title-row {margin:12px 0}
+  body[data-page] main h1 {font-size:22px}
+  body[data-page] #studio:is([data-phase=recording],[data-phase=paused]) :is(#sing-devices,#singing-instrument) {padding:9px 12px}
+  #studio:is([data-phase=recording],[data-phase=paused]) #sing-headphones {display:none}
+  body[data-page] #singing-chart {height:114px}
+  #studio:is([data-phase=recording],[data-phase=paused]) .connected-device {display:none}
+  #studio:is([data-phase=recording],[data-phase=paused]) .studio-panel {gap:8px}
+}
+
+@media(min-width:701px){
+  body[data-route=file] #file-config {grid-template-columns:minmax(0,1fr) auto;padding:16px 20px}
+  body[data-route=file] #file-config > :not(label,.studio-fields) {grid-column:1/-1}
+  body[data-route=file] #studio[data-phase=idle] #sing-empty {min-height:100px;padding:8px}
+  body[data-route=file] #studio {margin:0}
+}
+@media(max-width:320px){
+  body[data-page] .brand {display:none}
+  body[data-page] .header-inner {grid-template-columns:1fr auto}
+  body[data-page] .workspace-nav button {padding-inline:5px}
+  #home-page .more-tools .destination [data-icon] {display:none}
+  #home-page .more-tools .destination {padding:6px;font-size:11px}
+  body[data-page] #home-page h1 {font-size:19px}
+  #first-take {flex-wrap:wrap}
+}
+
+/* Recording review and playback share the same comparison controls. */
+[data-mix-actions], [data-mix-actions] > div, .draft-title, #draft-progress:not([hidden]) {
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap
+}
+[data-mix-actions],.draft-title,#draft-progress {grid-column:1/-1;min-width:0}
+[data-mix-actions] {justify-content:space-between;gap:10px;margin:4px 0}
+[data-mix-actions] [role=group] {gap:2px;padding:3px;background:var(--bg);border-radius:12px}
+body[data-page] [data-mix-actions] button {font-size:13px;padding:5px 13px;min-height:32px;background:transparent;border-color:transparent}
+body[data-page] [data-mix-actions] button[aria-pressed=true] {background:var(--raised);color:var(--accent);border-color:var(--edge)}
+[data-mix-actions] small {width:100%;color:var(--accent)}
+[data-mix-actions] small:empty {display:none}
+body[data-page] .voice-balance button {background:none;border:0;font-size:12px;color:var(--accent);min-height:0;padding:0}
+#draft-review .draft-title {display:flex;align-items:center;font-size:13px;color:var(--muted)}
+#draft-duration {text-align:end}
+@media (max-width:720px) {#draft-duration {text-align:start}}
+body[data-page] #draft-discard {color:var(--muted);background:transparent;border-color:transparent;margin-inline-start:6px}
+body[data-page] #draft-discard:hover {color:var(--ink);border-color:var(--edge)}
+.draft-title input {flex:1;min-width:0;max-width:100%}
+#draft-progress {color:var(--ink);overflow-wrap:anywhere}
+#draft-progress progress {accent-color:var(--accent)}
+#recording-dialog {width:min(410px,90vw);padding:24px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 65px #0005}
+#recording-dialog::backdrop {background:#070910a8}
+#recording-dialog h2 {margin:0;font-size:20px}
+#recording-dialog p {font-size:14px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
+#recording-dialog input {width:100%}
+#recording-dialog form > div {display:flex;justify-content:flex-end;gap:14px;margin-top:24px}
+#recording-dialog .danger {color:white;border-color:transparent;background:#bb3444}
+#sing-devices meter {width:100%;min-width:95px;height:10px}
+#sing-devices meter::-webkit-meter-bar {background:var(--line);border:0}
+#sing-devices meter::-webkit-meter-optimum-value {background:var(--voice);border-radius:5px}
+#sing-devices #sing-system-level::-webkit-meter-optimum-value {background:var(--reference)}
+#studio:not(:is([data-phase=checking],[data-phase=recording])) .sing-inputs meter {display:none}

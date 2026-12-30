@@ -1,0 +1,10 @@
+# Preserve existing source blobs. New text uses Git's normal text handling.
+* text=auto
+.gitattributes text eol=lf
+*.sh text eol=lf
+*.ico binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.msi binary
+*.onnx binary

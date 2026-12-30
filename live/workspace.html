@@ -1,0 +1,103 @@
+<div class="shell workspace" id="workspace">
+  <section id="home-page" hidden>
+    <div class="page-intro"><h1>练唱工作室</h1></div>
+    <nav aria-label="选择练唱方式">
+      <ol class="destinations">
+        <li><button class="destination" data-go="live">
+          <span class="ordinal" aria-hidden="true">01</span><span data-icon="pitch"></span>
+          <strong>实时测音高</strong><small>看音名、音分与音高曲线</small><span class="corner" data-icon="enter"></span>
+        </button></li>
+        <li class="featured"><button class="destination" data-go="external" aria-label="使用其他软件播放，跟伴奏练唱">
+          <span class="ordinal" aria-hidden="true">02</span><span class="ribbon" aria-hidden="true"></span>
+          <span class="source-label"><span data-icon="monitor"></span>系统伴奏</span>
+          <strong>跟着伴奏唱</strong><small>在网页或播放器里放歌，同时录下伴奏和人声。</small>
+          <span class="enter-session"><span data-icon="mic"></span>进入练唱</span>
+        </button></li>
+        <li><button class="destination" data-go="solo">
+          <span class="ordinal" aria-hidden="true">03</span><span data-icon="mic"></span>
+          <strong>清唱录音</strong><small>只录麦克风，也可用手机放伴奏</small><span class="corner" data-icon="enter"></span>
+        </button></li>
+        <li><button class="destination" data-go="file">
+          <span class="ordinal" aria-hidden="true">04</span><span data-icon="music"></span>
+          <strong>本地音乐</strong><small>导入原曲或伴奏，边听边唱</small><span class="corner" data-icon="enter"></span>
+        </button></li>
+        <li class="more-tools"><button class="destination" data-go="tools">
+          <span class="ordinal" aria-hidden="true">05</span><span data-icon="grid"></span>其他功能
+        </button></li>
+      </ol>
+    </nav>
+    <section class="recent">
+      <div class="section-head"><h2>最近录音</h2><button data-go="sessions">查看全部 <span data-icon="next"></span></button></div>
+      <div id="recent-takes"></div>
+      <div id="first-take" hidden><span data-icon="wave"></span><div><strong>还没有录音</strong><small>保存演唱后，就能在这里回听和调音。</small></div>
+        <button data-go="demo"><span data-icon="play"></span>体验示例</button>
+      </div>
+    </section>
+  </section>
+  <section id="tools-page" hidden><div class="page-intro"><h1>其他功能</h1></div>
+    <div class="tool-list">
+      <button data-go="sessions"><strong>我的录音</strong><small>回放、练习报告与原唱对比</small><span aria-hidden="true">→</span></button>
+      <button data-go="library"><strong>音乐库</strong><small>管理音乐与提取人声</small><span aria-hidden="true">→</span></button>
+      <button id="open-help"><strong>设置与帮助</strong><small>外观、输入设置与操作说明</small><span aria-hidden="true">→</span></button>
+    </div>
+    <section id="draft-recovery" hidden><h2>未保存的录音</h2><div id="recovery-list"></div></section>
+  </section>
+  <section id="sessions-page" hidden>
+    <div id="archive-list">
+      <div class="archive-title"><h1>我的录音</h1><span id="archive-count"></span></div>
+      <div class="archive-columns" aria-hidden="true"><span>录音名称</span><span>录制时间 ↓</span><span>时长</span></div>
+      <div id="session-cards"></div>
+    </div>
+    <div id="archive-player" hidden>
+      <div class="recording-title"><h1 id="archive-song" tabindex="-1"></h1><p id="archive-date"></p></div>
+    </div>
+  </section>
+  <section id="demo-page" hidden>
+    <div class="page-intro">
+      <p class="eyebrow">GUIDED DEMO</p>
+      <h1>听见音高的变化</h1>
+      <p>这段合成练习依次包含稳定音、偏高音、休止和颤音。</p>
+    </div>
+    <div class="panel demo-body">
+      <div class="studio-play">
+        <button class="primary" id="demo-play">播放示例</button
+        ><input
+          aria-label="演示进度"
+          type="range"
+          id="demo-time"
+          min="0"
+          max="6"
+          step=".01"
+          value="0"
+        /><output id="demo-clock"></output>
+      </div>
+      <nav class="report-switch" aria-label="演示视图">
+        <button data-demo="curve">音高曲线</button
+        ><button data-demo="report">练习报告</button
+        ><button data-demo="compare">旋律对比</button>
+      </nav>
+      <canvas id="demo-curve" aria-label="合成音的实际音高曲线"></canvas>
+      <div id="demo-description"></div>
+      <div id="demo-notes"></div>
+    </div>
+  </section>
+  <dialog id="help-page">
+    <div class="section-head">
+      <h2>设置与帮助</h2>
+      <button id="close-help" autofocus>返回</button>
+    </div>
+    <fieldset class="appearance"><legend>外观</legend><div id="appearance-controls"></div></fieldset>
+    <details id="about-tuno" hidden><summary>关于 TUNO</summary><p id="about-build"></p><p id="about-source"></p></details>
+    <div id="pitch-settings"></div>
+    <button type="button" data-go="demo">体验演示 · 无需麦克风</button>
+    <details class="advanced-help"><summary>高级诊断</summary>
+      <button type="button" data-go="advanced">打开双路输入诊断</button>
+    </details>
+    <h3>只看音高</h3><p>在首页选「实时测音高」，选好麦克风并开始。停止后直接返回首页。</p>
+    <h3>跟着音乐唱</h3><p>用手机放伴奏选「清唱录音」，电脑里的文件选「本地音乐」，网页和播放器选「跟着伴奏唱」。建议戴耳机。</p>
+    <h3>试唱测电平</h3><p>录音前可试唱 6 秒。选「跟着伴奏唱」时请同步播放伴奏，其余模式只测麦克风。试唱结束后会释放设备，不保留试唱音频。</p>
+    <h3>智能混音</h3><p>用其他软件播放伴奏并录音后，点「智能混音」自动平衡双轨。向右拖动「人声平衡」让歌声更突出。数值表示两轨的相对增益。回放时的调整自动保存，原始分轨保留。</p>
+    <h3>唱完再保存</h3><p>点「结束演唱」可试听，选择保存或放弃。中断的录音可到「其他功能」找回。</p>
+    <h3>回听与对比</h3><p>从「我的录音」打开回放、练习报告或旋律对比。可在使用本地音乐、音乐库或录音的「旋律对比」中导入目标乐谱。</p>
+  </dialog>
+</div>

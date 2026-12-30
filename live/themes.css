@@ -1,0 +1,30 @@
+/* Application palettes. Explicit light and dark roles, independent of playback data. */
+:root {
+  color-scheme: light;
+  --bg: #f6f8f7; --surface: #ffffff; --ink: #242e30; --muted: #566668;
+  --line: #c9d3d2; --grid: #dce4e2; --success: #24664c; --warning: #83551d; --error: #a13f42;
+  --teal: #17685f; --blue: #355e9c; --purple: #73518b; --coral: #a14c42;
+  --voice-default: #197268; --ref-default: #815c9b; --goal: #757b82;
+  --voice-soft: #47766e; --ref-soft: #80698c; --voice-high: #00564f; --ref-high: #652f92;
+  --accent: var(--teal); --on-accent: white; --voice: var(--voice-default); --reference: var(--ref-default);
+  --selected: color-mix(in srgb,var(--accent) 10%,var(--surface)); --overlay: rgb(31 41 42 / 36%);
+  --track1:#365d96; --track2:#935a21; --track3:#765793; --track4:#38674c; --track5:#9c4059; --track6:#63691d;
+  --unit: 8px; --row: 76px; --pad: 16px; --radius: 5px;
+  --sans: 'Segoe UI','Microsoft YaHei UI',sans-serif; --mono: Consolas,monospace;
+}
+:root[data-theme=warm] { --bg:#f6f1e8; --surface:#fffaf1; --ink:#352e28; --muted:#6b6054; --line:#d7ccbc; --grid:#e4dbce }
+:root[data-theme=blue] { --bg:#eef4f9; --surface:#f9fcff; --ink:#263847; --muted:#526577; --line:#c5d3df; --grid:#d8e3ec }
+:root[data-theme=dark] {
+  color-scheme:dark; --bg:#282d31; --surface:#31373c; --ink:#edf0ef; --muted:#b6c2c3;
+  --line:#566065; --grid:#424c51; --teal:#8dd0bc; --blue:#a1c4ef; --purple:#ceb2e5; --coral:#efada2;
+  --on-accent:#202828; --voice-default:#8dd6c3; --ref-default:#dac0ed; --goal:#a4acb6;
+  --voice-soft:#a4c6ba; --ref-soft:#ccbcd6; --voice-high:#85ffda; --ref-high:#edc5ff;
+  --success:#9ad6ad; --warning:#eac690; --error:#f2aba6; --overlay:rgb(12 18 21 / 54%);
+  --track1:#99c7ef; --track2:#e9c588; --track3:#c5b4ec; --track4:#95d7b4; --track5:#eaa8b6; --track6:#cdce8d
+}
+:root[data-accent=blue] {--accent:var(--blue)}
+:root[data-accent=purple] {--accent:var(--purple)}
+:root[data-accent=coral] {--accent:var(--coral)}
+:root[data-curves=soft] {--voice:var(--voice-soft); --reference:var(--ref-soft)}
+:root[data-curves=high] {--voice:var(--voice-high); --reference:var(--ref-high)}
+:root[data-density=compact] {--unit:6px; --row:56px; --pad:10px}

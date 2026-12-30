@@ -1,0 +1,205 @@
+/* Shared by the web instrument and desktop workspace. */
+@import './themes.css';
+:root {
+  --mint:var(--accent); --card:var(--surface);
+  font-family:var(--sans); background:var(--bg); color:var(--ink); accent-color:var(--accent);
+}
+body { min-width: 0 }
+header { background: var(--bg); border-color: var(--line) }
+.brand { font-size: 28px; letter-spacing: -.075em; font-weight: 750 }
+.wordmark { font: 14px/1.2 Georgia, serif; font-style: italic; letter-spacing: 0 }
+.local, .header-divider { display: none }
+.workspace-nav { margin-inline-start: auto }
+.shell { width: min(1024px, calc(100% - clamp(32px, 10vw, 144px))) }
+.page-intro, .title-row { margin: clamp(24px,5vh,48px) 0 24px }
+.page-intro h1, .title-row h1 { font-weight: 540; letter-spacing: -.05em }
+#home-page, #tools-page { max-width: 880px; margin-inline: auto }
+#home-page .page-intro, #tools-page .page-intro { margin: clamp(32px,8vh,84px) 0 clamp(20px,4vh,40px) }
+#home-page h1, #tools-page h1 { font-size: clamp(32px,4.4vw,58px) }
+.destinations, .tool-list { list-style: none; margin: 0 0 40px; padding: 0; border-top: 1px solid var(--line) }
+.destination, .tool-list button {
+  width: 100%; min-height: var(--row); border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; display: grid; align-items: center; text-align: left;
+  grid-template-columns: 44px minmax(170px,.9fr) minmax(0,1.3fr) 26px;
+  gap: 16px; padding: var(--pad) 8px; white-space: normal; background: transparent; color: var(--ink);
+}
+.destination strong, .tool-list strong { font-size: clamp(17px,2vw,24px); font-weight: 550; letter-spacing: -.035em }
+.destination small, .tool-list small { font-size: 14px; line-height: 1.6; font-weight: normal; color: var(--muted) }
+.ordinal, .arrow { font: 14px/1 var(--mono); color: var(--accent) }
+.arrow, .tool-list button > span { justify-self: end; font-size: 19px }
+.destination:hover, .tool-list button:hover { background: var(--surface); color: var(--accent) }
+.tool-list button { grid-template-columns: minmax(140px,.8fr) 1.2fr 26px; min-height: 65px }
+button, select, input, #help-page { border-radius: var(--radius) }
+button:not(.destination):not(.tool-list button) { background-color: var(--surface); color: var(--ink); border-color: var(--line) }
+button.primary, body[data-page] #take-start, #draft-save.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
+:is(button,select,input,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.panel, .session-tile, .current, .vocal-summary > div {
+  background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none;
+}
+.studio-panel, .demo-body, .session-tile { padding: 18px 0 }
+.studio-panel { gap: calc(2 * var(--unit)); min-width: 0 }
+.studio-panel input:not([type=checkbox],[type=range]), .studio-panel select, .inputs select, #help-page {
+  background: var(--surface); border-color: var(--line); border-radius: var(--radius); color: var(--ink);
+}
+.studio-panel label, #studio-status, .page-intro p, .step-help { color: var(--muted) }
+.studio-panel input[type=range], .studio-panel input[type=checkbox] { accent-color: var(--accent) }
+.report-switch button[aria-pressed=true], .vocal-summary strong, #melody-summary { color: var(--accent) }
+.vocal-summary > div { padding: 12px 0 }
+.studio-panel canvas, .vocal-report canvas, #draft-tracks canvas { background: var(--bg); border-radius: 0 }
+#pitch-distribution i { background: var(--accent) }
+.current, .tuning, .history, .controls { padding-inline: 0 }
+.history .legend i, .scale #needle { background: var(--accent) }
+body:is([data-route=solo],[data-route=file],[data-route=external]) :is(.practice-channels,.practice-chart) { display: none }
+#singing-instrument { min-width: 0; border-block: 1px solid var(--line); padding-block: clamp(12px,2vh,24px) }
+#singing-instrument[hidden], #studio:is([data-phase=review],[data-phase=saving]) :is(#singing-instrument,#sing-headphones),
+body[data-route=advanced] #sing-headphones { display: none }
+.sing-head, .sing-inputs, .sing-readings { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap }
+.sing-head { justify-content: space-between }
+.sing-head h2 { font-weight: 600; font-size: 18px }
+.sing-head span, .sing-inputs, .sing-readings > div, #take-clock { color: var(--muted); font-size: 13px }
+.sing-readings { margin: 14px 0 6px; font-family: var(--mono) }
+#sing-note { font-size: clamp(48px,7vw,86px); line-height: 1; font-weight: 500; color: var(--accent); letter-spacing: -.07em }
+.sing-readings output { font-size: 22px; color: var(--ink) }
+#singing-chart { display: block; width: 100%; height: clamp(140px,25vh,245px) }
+.sing-inputs { margin-block-start: 8px; gap: 6px 20px }
+.sing-inputs b { margin-inline-start: 5px; color: var(--ink); font-weight: 500 }
+#take-clock { margin-inline-start: auto; font: 17px var(--mono); align-self: center }
+.studio-record { border: 0; padding: 0 }
+#studio:has(#singing-instrument:not([hidden])) > .studio-panel { border-top: 0; padding-top: 0 }
+.workspace-nav button { font-size: 13px }
+@media (max-width: 360px) {
+  .wordmark { display: none }
+  .sing-readings output { font-size: 18px }
+}
+#draft-review .actions { border-top: 1px solid var(--line); padding-top: 16px }
+@media (max-width: 700px) {
+  .destination, .tool-list button { grid-template-columns: 28px minmax(0,1fr) 18px; gap: 4px 12px; padding: 13px 0 }
+  .destination strong, .destination small { grid-column: 2 }
+  .destination .ordinal, .destination .arrow { grid-row: 1 / 3 }
+  .destination .arrow { grid-column: 3 }
+  .tool-list button { grid-template-columns: minmax(0,1fr) 20px }
+  .tool-list small { grid-column: 1 }
+  .tool-list button > span { grid-column: 2; grid-row: 1 / 3 }
+  .workspace-nav { width: auto }
+  .sing-readings { gap: 12px }
+  .studio-fields label:first-child { min-width: min(190px,100%) }
+}
+
+/* Shared reading rhythm; the trace and action colors have independent meanings. */
+body { font-family:var(--sans) }
+header { background:var(--surface) }
+#home-page .page-intro h1, #tools-page .page-intro h1 {font-size:clamp(30px,4vw,47px);font-weight:560}
+.destination .ordinal { color:var(--muted) }
+.destination .arrow {color:var(--accent)}
+.destination:hover,.tool-list button:hover {background:var(--selected)}
+#sing-note,.note {color:var(--voice)}
+.history .legend i {background:var(--voice)}
+.readings {align-items:center}
+#library-songs {display:none}
+body[data-route=library] #library-songs {display:grid; gap:0;border-block:1px solid var(--line);color:var(--muted)}
+body[data-route=library] label:has(#music-choice) {display:none}
+#library-songs button {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--pad);
+ text-align:start;padding:var(--pad);background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--grid)}
+#library-songs strong {overflow-wrap:anywhere}
+#library-songs span,#library-songs small {font-weight:400;color:var(--muted)}
+#library-songs [aria-pressed=true],.report-switch button[aria-pressed=true] {background:var(--selected);color:var(--accent)}
+.appearance {border:0;padding:var(--pad) 0;margin:0}
+.appearance legend {font-size:1.1rem;font-weight:600}
+#appearance-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pad)}
+#appearance-controls label {display:grid;gap:5px;color:var(--muted);font-size:14px}
+#appearance-controls select {width:100%;padding:8px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+#appearance-controls small,.curve-key {grid-column:1/-1}
+.curve-key {display:flex;gap:16px;flex-wrap:wrap;background:var(--bg);padding:var(--pad);font-size:13px}
+.curve-key span::before {display:inline-block;vertical-align:middle;width:20px;margin-right:6px;content:'';border-top:2px solid var(--voice)}
+.curve-key span:nth-child(2)::before {border-top:2px dashed var(--reference)}
+.curve-key span:nth-child(3)::before {border-top:5px solid var(--goal)}
+.web-appearance {margin:20px auto}
+#replay-wave {margin:var(--pad) 0; background:var(--surface);border-block:1px solid var(--line);padding:var(--pad)}
+#replay-wave figcaption {font-size:13px;color:var(--muted)}
+#replay-wave canvas {width:100%;height:68px;cursor:crosshair;background:transparent}
+#studio[data-phase=recording] #studio-status,.lane[data-state=running] .lane-state {color:var(--success)}
+.lane[data-state=error] .lane-state {color:var(--error)}
+[data-density=compact] :is(.page-intro,.title-row,#home-page .page-intro,#tools-page .page-intro) {margin-block:24px 12px}
+[data-density=compact] :is(.session-tile,.studio-panel,.tool-list button,.current,.tuning) {padding-block:var(--pad);min-height:0}
+@media(max-width:700px){.destination {min-height:var(--row);padding-block:var(--pad)}}
+@media(max-width:400px){#appearance-controls {grid-template-columns:1fr}}
+
+/* Common page rail and brand lockup. Controls and charts keep their own density. */
+.brand {display:inline-flex;align-items:center;gap:8px;line-height:1}
+.brand-mark,.entry-icon {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.brand-mark {width:33px;height:33px;color:var(--accent);stroke-width:2.25}
+.brand-type {display:grid;gap:3px}
+.brand-type b {font:750 23px/.88 var(--sans);letter-spacing:-.065em}
+.brand-type .wordmark {display:block;font:500 9px/1 var(--sans);letter-spacing:.025em;color:var(--muted)}
+body[data-page] .header-inner {min-height:56px}
+#home-page,#tools-page {max-width:none}
+.page-intro,.title-row,#home-page .page-intro,#tools-page .page-intro {
+  margin:clamp(20px,4vh,38px) 0 calc(var(--unit)*2)
+}
+.page-intro h1,.title-row h1,#home-page h1,#tools-page h1 {
+  font:600 clamp(25px,3vw,36px)/1.25 var(--sans);letter-spacing:-.035em
+}
+.destinations {border-top:1px solid var(--line)}
+.destination {grid-template-columns:30px 28px minmax(145px,.8fr) minmax(160px,1.35fr) 20px;
+  gap:clamp(10px,2vw,22px);padding-inline:var(--pad);min-height:calc(var(--row) + 4px)}
+.entry-icon {width:21px;height:21px;stroke-width:1.65;color:var(--muted)}
+.destination strong,.tool-list strong {font-size:clamp(16px,1.8vw,20px);font-weight:600}
+.destination small,.tool-list small {line-height:1.5}
+.destinations li:first-child .destination {background:var(--surface);box-shadow:inset 3px 0 var(--accent)}
+.destinations li:first-child :is(.entry-icon,.ordinal) {color:var(--accent)}
+.destinations .destination:is(:hover,:focus-visible,:active),.tool-list button:is(:hover,:active) {background:var(--selected)}
+.destinations .destination:active strong {color:var(--accent)}
+#help-page .advanced-help {margin:var(--pad) 0;color:var(--muted)}
+.advanced-help summary {cursor:pointer}
+.advanced-help button {margin-top:var(--unit)}
+#check-loopback,.connected-device,#sing-empty {display:none}
+body[data-route=advanced] #check-loopback {display:inline-block}
+#song-score-slot:empty,body:not(:is([data-route=file],[data-route=library],[data-route=advanced])) #song-score-slot,
+#studio:not([data-phase=idle]) #song-score-slot {display:none}
+#song-score-slot summary,#session-score-slot summary {font-size:14px;cursor:pointer}
+body:not(:is([data-route=external],[data-route=file],[data-route=solo])) #sing-devices .sing-inputs,
+body:is([data-route=library],[data-route=advanced]) #sing-devices:has(#step-mic:empty),
+body[data-route=library] #sing-devices,#studio:is([data-phase=review],[data-phase=saving]) #sing-devices {display:none}
+#sing-devices {display:flex;align-items:center;gap:var(--pad) clamp(14px,3vw,36px);flex-wrap:wrap}
+#sing-devices .sing-inputs {align-items:center;margin:0;gap:var(--pad);flex:1}
+#sing-devices .sing-inputs > span,.connected-device {display:grid;gap:4px}
+#sing-devices .sing-inputs b {margin:0;font-size:14px;font-weight:550}
+#sing-devices .connected-device {display:none}
+.connected-device small {color:var(--muted)}
+body:is([data-route=external],[data-route=file],[data-route=solo]) #studio:is([data-phase=recording],[data-phase=paused]) #sing-devices .connected-device {display:grid}
+#sing-devices :is(select,.connected-device) {max-width:min(100%,250px)}
+body[data-route=external] #studio {margin:0}
+body[data-route=external] #practice .studio-panel {gap:calc(var(--unit)*1.5)}
+#singing-instrument {
+  display:grid;grid-template-columns:minmax(120px, .25fr) minmax(0,1fr);align-items:center;
+  column-gap:var(--pad);row-gap:var(--unit);padding-block:var(--pad)
+}
+.sing-head {grid-column:1/-1}
+.sing-readings {display:grid;gap:3px;margin:0}
+#sing-note {font-size:clamp(42px,6vw,66px)}
+.sing-readings output {font-size:17px}
+#singing-chart {height:clamp(118px,22vh,190px)}
+#studio:is([data-phase=idle],[data-phase=arming]) #singing-instrument :is(.sing-readings,canvas,.sing-head>span) {display:none}
+#studio:is([data-phase=idle],[data-phase=arming]) #sing-empty {
+  display:block;grid-column:1/-1;margin:0;padding:var(--unit) 0;color:var(--muted);font-size:14px
+}
+body[data-route=external] #sing-headphones {font-size:12px}
+.studio-record button {min-height:38px}
+.studio-record #take-end {border-color:var(--accent)}
+body[data-page=practice] #take-start {justify-self:start}
+@media(max-width:700px){
+  .destination {grid-template-columns:22px 22px minmax(0,1fr) 18px;gap:3px 10px}
+  .destination .ordinal,.destination .entry-icon,.destination .arrow {grid-row:1/3;align-self:center}
+  .destination .ordinal {grid-column:1}
+  .destination .entry-icon {grid-column:2}
+  .destination strong,.destination small {grid-column:3}
+  .destination .arrow {grid-column:4}
+  #sing-devices .sing-inputs {min-width:min(100%,210px)}
+  #singing-instrument {grid-template-columns:minmax(0,1fr)}
+  .sing-readings {display:flex;align-items:baseline;gap:12px}
+}
+@media(max-height:620px){
+  body[data-route=external] .title-row {margin-block:12px}
+  #singing-chart {height:116px}
+  #studio:is([data-phase=recording],[data-phase=paused]) #sing-headphones {display:none}
+}

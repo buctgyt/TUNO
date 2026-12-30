@@ -1,0 +1,27 @@
+{
+  "name": "tuno-studio",
+  "version": "1.12.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite live --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "vite build live",
+    "desktop:dev": "npm run build && electron desktop/main.cjs",
+    "desktop:package": "node desktop/build/windows.mjs",
+    "test:smart-mix": "npm run build && node desktop/tests/smart-mix.mjs && node desktop/tests/space-draft.mjs",
+    "test": "node --test live/tests/*.test.js",
+    "test:studio-design": "npm run build && node desktop/tests/studio-design.mjs"
+  },
+  "dependencies": {
+    "fft.js": "4.0.4",
+    "pitchy": "4.1.0"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "playwright-core": "1.65.1",
+    "vite": "7.2.2"
+  }
+}

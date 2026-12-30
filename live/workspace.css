@@ -1,0 +1,287 @@
+body[data-page] [hidden] {
+  display: none !important;
+}
+#workspace {
+  padding-bottom: 8px;
+}
+body[data-page] .header-inner {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 66px;
+  gap: 16px;
+  padding: 10px 0;
+}
+.workspace-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.workspace-nav button,
+.welcome button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+.workspace-nav button[aria-current='page'] {
+  color: var(--accent);
+  background: var(--selected);
+}
+.workspace-nav .quick-source {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+.quick-source select {
+  width: 9em;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.page-intro {
+  margin: 38px 0 23px;
+}
+.page-intro h1 {
+  font-weight: 650;
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -0.04em;
+}
+.page-intro > p:last-child,
+.demo-entry p,
+.step-help,
+.welcome li,
+#help-page p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+#studio:is([data-phase=review],[data-phase=saving]) .studio-record, #studio-status:empty {display:none;}
+body[data-route=advanced]:has(#studio:not([data-phase=idle])) :is(main > .controls,.lane button) {display:none!important;}
+#draft-tracks, #file-config, #draft-review { display: grid; gap: 12px; }
+#draft-tracks audio { width: 100%; }
+#draft-recovery, #draft-review { padding: 16px 0; }
+#recovery-list { display: grid; gap: 6px; }
+#workspace-status:empty { display:none; }
+body[data-page] main .eyebrow, body[data-page] main .mode,
+body[data-page=practice] main > .controls,
+body[data-page=practice]:not([data-route=advanced]) :is(.practice-calibration,.practice-diagnostics,.practice-hint,#practice-track-picker,#spectrum-panel,.practice-legend,.lane .section-head > div),
+body[data-route=solo] #lane-system, body[data-route=file] #lane-system,
+body[data-page=practice]:not([data-route=advanced]) #practice > .studio-panel:has(#saved-sessions):not(:has(#session-player:not([hidden]))),
+body[data-route=library] :is(.practice-channels,.practice-chart,.studio-record,#step-mic),
+body[data-page=practice]:has(#studio:is([data-phase=review],[data-phase=saving])) :is(.practice-channels,.practice-chart,#step-mic,#file-config),
+body[data-page=practice]:has(#studio[data-phase=recording],#studio[data-phase=paused]) :is(#step-mic,#file-config .section-head,#file-config .studio-fields,#file-config label,#file-config .step-help,#library-stems,#use-original) {display:none;}
+
+body[data-route=advanced] main > .controls, body[data-route=advanced] #record-source,
+body[data-route=advanced] #file-config label:has(#record-source) {display:block!important;}
+body[data-route=solo] .practice-channels, body[data-route=file] .practice-channels {grid-template-columns:1fr;}
+body[data-page] #take-start { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+body[data-route=solo] .lane-pitch, body[data-route=file] .lane-pitch { font-size:clamp(20px,3.5vw,36px); }
+#pitch-settings label {display:grid;gap:6px;}
+.demo-entry,
+.welcome,
+.demo-body,
+#archive-player,
+.session-tile {
+  margin-top: 16px;
+}
+.demo-entry,
+.session-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+.demo-entry h2,
+.welcome h2,
+.session-tile h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.demo-entry p {
+  margin: 5px 0 0;
+}
+.welcome,
+.demo-body,
+#help-page {
+  padding: 20px;
+}
+.welcome ol {
+  padding-left: 22px;
+  margin-bottom: 0;
+}
+#help-page {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  width: min(580px, 92vw);
+  max-height: 84vh;
+  overflow: auto;
+}
+#help-page::backdrop {
+  background: var(--overlay);
+}
+#help-page h3 {
+  margin: 18px 0 4px;
+  font-size: 16px;
+}
+#help-page p {
+  margin: 0;
+}
+#session-cards {
+  display: grid;
+  gap: 8px;
+}
+.session-tile {
+  margin: 0;
+}
+.session-tile h2 {
+  overflow-wrap: anywhere;
+}
+.session-tile p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 5px 0;
+}
+.session-tile .actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.archive-empty {
+  color: var(--muted);
+}
+#workspace-status:not(:empty) {
+  display: block;
+  padding: 10px;
+  color: var(--warning);
+}
+
+#sessions-page {max-width:880px;margin:clamp(26px,5vh,54px) auto}
+#sessions-page [hidden] {display:none}
+.archive-title {display:flex;align-items:baseline;gap:14px;margin-bottom:30px}
+.archive-title h1,.recording-title h1 {margin:0;font-size:clamp(26px,3vw,38px);letter-spacing:-.045em;overflow-wrap:anywhere}
+.archive-title span,.recording-title p,.archive-columns,.recording-row time,.recording-row span {font-size:14px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+#archive-list {--record-columns:minmax(0,1fr) minmax(145px,22%) 54px}
+.archive-columns,.recording-row {display:grid;grid-template-columns:var(--record-columns);align-items:center;column-gap:14px}
+.archive-columns {margin-right:44px;padding:0 12px 10px;font-size:12px}
+.archive-columns :last-child,.recording-row span {text-align:right}
+#session-cards {gap:0;border-bottom:1px solid var(--line)}
+#session-cards .session-tile {position:relative;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 44px;gap:0;padding:0}
+#session-cards .recording-row {border:0;border-radius:0;background:transparent;text-align:left;padding:var(--pad) 12px;min-height:54px;color:var(--ink)}
+#session-cards .recording-row:is(:hover,:focus-visible) {background:var(--selected)}
+.recording-row strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:16px}
+.recording-more summary {display:grid;place-items:center;cursor:pointer;min-height:38px;list-style:none;font-size:21px;color:var(--muted)}
+.recording-more summary:hover {color:var(--accent);background:var(--surface)}
+.recording-more summary::-webkit-details-marker {display:none}
+.recording-menu {position:absolute;z-index:3;right:0;top:85%;min-width:190px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.recording-menu small {display:block;color:var(--muted);font-size:11px;padding:6px 8px}
+#session-cards .recording-menu button {display:block;width:100%;border:0;text-align:left;padding:8px;background:transparent}
+#session-cards .recording-menu button:hover {background:var(--selected)}
+#archive-player .studio-panel>h2,#archive-player .studio-panel>.studio-fields {display:none}
+#archive-player {margin-top:0}
+#archive-player .studio-panel {border:0;padding:0}
+.recording-title p {margin:8px 0 24px}
+#archive-player #replay-wave {margin:0 0 16px;padding:18px 12px}
+#archive-player #replay-wave canvas {height:88px}
+#archive-player #replay-wave figcaption {display:none}
+.recording-transport {gap:14px}
+#session-play {min-width:68px;background:var(--accent);color:var(--on-accent)}
+#saved-wav-export {display:contents}
+#saved-wav-export[hidden] {display:none}
+#saved-wav-export button {border-color:var(--accent);color:var(--accent)}
+#saved-wav-export [role=status]:not(:empty) {flex-basis:100%;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#saved-wav-export [role=status]:empty {display:none}
+.recording-loop,.loop-range,.recording-loop label {align-items:center;display:flex;flex-wrap:wrap;gap:8px}
+.recording-loop {margin:14px 0;min-height:32px;gap:18px}
+.recording-loop:not(:has(#loop-on:checked)) .loop-range {display:none}
+.recording-loop input[type=number] {width:6em}
+#recording-mix {border-block:1px solid var(--line);margin:16px 0}
+#recording-mix summary {padding:12px 0;cursor:pointer;font-weight:550}
+#recording-mix .studio-mix,#recording-modes {gap:16px;margin:8px 0 16px}
+#recording-modes label {min-width:0;flex:0 1 auto}
+#recording-mix input[type=range] {width:clamp(85px,15vw,150px)}
+@media(max-width:580px) {
+  #archive-list {--record-columns:minmax(0,1fr) auto}
+  .archive-columns {display:none}
+  #session-cards .recording-row {row-gap:3px}
+  .recording-row time {grid-row:2;font-size:12px}
+  .recording-row span {grid-row:1/3;grid-column:2}
+  #saved-wav-export button {margin-left:auto}
+}
+#demo-curve {
+  width: 100%;
+  height: 195px;
+}
+#demo-notes button {
+  margin: 6px 6px 0 0;
+}
+.studio-panel .workflow-field {
+  display: grid;
+  gap: 6px;
+}
+.step-help {
+  margin: 0;
+}
+.capture-toolbar {
+  margin: 12px 0;
+}
+body[data-page='practice'] .title-row {
+  margin-bottom: 12px;
+}
+@media (max-width: 760px) {
+  .header-inner .local {
+    display: none;
+  }
+  .workspace-nav {
+    width: 100%;
+  }
+  .demo-entry,
+  .session-tile {
+    align-items: start;
+    flex-direction: column;
+  }
+  .shell {
+    width: calc(100% - 28px);
+  }
+  .studio-panel {
+    min-width: 0;
+  }
+  .studio-fields > *,
+  select {
+    max-width: 100%;
+  }
+}
+
+body[data-route=file] #file-config :is(#music-save,#music-delete,label:has(#music-song)) {display:none;}
+body[data-page=practice] #draft-review audio {max-width:100%;}
+.destination small {font-weight:400;}
+
+/* Recording check and shared draft / playback controls */
+#check-meter:not([hidden]),.mix-toolbar,.voice-balance div {
+  display:flex; align-items:center; flex-wrap:wrap; gap:12px;
+}
+#check-meter {font-size:14px;color:var(--muted)}
+#check-meter progress {accent-color:var(--accent);max-width:100%}
+.mix-toolbar {align-items:end}
+.mix-toolbar :is([data-auto],#auto-mix) {background:var(--accent);color:var(--on-accent);border-color:transparent}
+.voice-balance {padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.voice-balance label {display:grid;grid-template-columns:1fr auto;gap:8px;color:var(--ink)}
+.voice-balance output {color:var(--accent);font-variant-numeric:tabular-nums}
+.voice-balance div {justify-content:space-between;font-size:12px;color:var(--muted)}
+#recording-mix .voice-balance input[type=range],.voice-balance input[type=range] {grid-column:1/-1;width:100%;margin:5px 0}
+#draft-tracks summary {cursor:pointer;padding:6px 0}
+#auto-mix-result:not(:empty),#mix-edit-status:not(:empty) {display:block;margin-top:8px;color:var(--muted)}
+#draft-tracks [role=status]:empty {display:none}
+
+.mix-seek {display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;font-variant-numeric:tabular-nums}
+.mix-seek input {flex:1;min-width:80px;accent-color:var(--accent)}
+#studio-status.check-result {border-inline-start:3px solid var(--accent);padding:8px 12px;background:var(--surface);font-size:14px;line-height:1.65;color:var(--ink)}

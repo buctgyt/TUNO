@@ -1,0 +1,69 @@
+<section
+  id="analysis-report"
+  class="vocal-report"
+  aria-label="Analysis Report · 练习报告"
+  hidden
+>
+  <div class="section-head">
+    <h2>演唱分析</h2>
+    <span id="report-status" role="status"></span
+    ><button id="report-retry" hidden>重新分析</button>
+  </div>
+  <div id="report-content" hidden>
+    <div class="vocal-summary">
+      <div>
+        <small>持续音域</small><strong id="report-range"></strong
+        ><small id="range-detail"></small>
+      </div>
+      <div><small>有效发声</small><strong id="report-voiced"></strong></div>
+      <div>
+        <small>音段稳定性 · MAD</small><strong id="report-stability"></strong>
+      </div>
+    </div>
+    <p id="report-extremes"></p>
+    <h3>音高分布 <small>有效时长</small></h3>
+    <div id="pitch-distribution"></div>
+    <div class="section-head">
+      <h3>音符时间轴</h3>
+      <small id="report-motion"></small>
+    </div>
+    <canvas
+      id="note-timeline"
+      aria-label="全段音符时间轴；下表亦可定位音符"
+    ></canvas>
+    <small
+      >横轴为回放时间，纵轴为音高。横条表示音符，斜线表示滑音，灰色表示待确认。点击音符定位录音。</small
+    >
+    <div class="report-table">
+      <table>
+        <thead>
+          <tr>
+            <th>音符</th>
+            <th>回放起止 (s)</th>
+            <th>时长 (s)</th>
+            <th>Hz / MIDI</th>
+            <th>偏差 (¢)</th>
+            <th>波动 / MAD (¢)</th>
+            <th>有效比例</th>
+            <th>长音漂移 (¢)</th>
+            <th>疑似颤音 / 深度</th>
+            <th>判读</th>
+          </tr>
+        </thead>
+        <tbody id="report-rows"></tbody>
+      </table>
+    </div>
+    <div class="report-paging">
+      <button id="report-prev">上一页</button><span id="report-page"></span
+      ><button id="report-next">下一页</button>
+    </div>
+    <h3>建议回听</h3>
+    <div id="review-items"></div>
+    <button id="review-prev">上一组</button
+    ><button id="review-next">下一组</button>
+    <small
+      >偏差以最近十二平均律音为基准；波动为 P95 − P05。长音漂移比较首尾各 20%
+      的中位音高。</small
+    >
+  </div>
+</section>

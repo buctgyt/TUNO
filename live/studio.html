@@ -1,0 +1,175 @@
+<section id="studio" class="studio" aria-label="曲库与录音">
+  <div class="panel studio-panel">
+    <div id="file-config">
+    <div class="section-head">
+      <h2>本地音乐</h2>
+      <button id="music-import">导入音频</button>
+    </div>
+    <label hidden>参考来源<select id="record-source">
+      <option value="solo">清唱</option><option value="external">外部播放器 · Windows 系统声音</option>
+      <option value="file">本地文件 · 伴奏或原版</option>
+    </select></label>
+    <div id="library-songs" aria-label="曲库歌曲"></div>
+    <p class="step-help">选好音乐类型，再导入文件。原版含有原唱，可提取伴奏。</p>
+    <label
+      >参考音频<select id="music-choice">
+        <option value="">选择参考音频</option>
+      </select></label
+    >
+    <div class="studio-fields">
+      <label
+        >所属歌曲<input
+          id="music-song"
+          list="song-names"
+          maxlength="240"
+          placeholder="歌名或已有歌曲" /><datalist id="song-names"></datalist
+      ></label>
+      <label
+        >类型<select id="music-kind">
+          <option value="Instrumental">伴奏</option>
+          <option value="Original">原版歌曲</option>
+          <option value="Other">其他音乐</option>
+        </select></label
+      >
+      <button id="music-save">保存归属</button
+      ><button id="music-delete">移除音频</button>
+    </div>
+    <audio
+      id="library-player"
+      controls
+      preload="auto"
+      hidden
+      aria-label="参考音频播放器"
+    ></audio>
+    <button id="use-original" hidden>当前播放分离伴奏 · 切回原版</button>
+    <div id="library-stems"></div>
+    </div>
+    <section id="sing-devices" aria-label="输入设备状态">
+      <div id="step-mic" class="workflow-field"></div>
+      <div class="connected-device"><small>麦克风设备</small><span id="connected-mic"></span></div>
+      <div class="sing-inputs"><span>麦克风 <b id="sing-mic">待连接</b><meter hidden min="-60" max="0" value="-60" id="sing-mic-level" aria-label="麦克风电平 dBFS"></meter></span>
+        <span>电脑声音 <b id="sing-system">待连接</b><meter hidden min="-60" max="0" value="-60" id="sing-system-level" aria-label="电脑声音电平 dBFS"></meter></span></div>
+    </section>
+    <div id="song-score-slot"><details class="melody-import">
+      <summary>导入目标乐谱</summary>
+      <p class="step-help">MIDI / MusicXML 提供目标音符。选人声声部后，即可在录音结束时与乐谱对比。</p>
+      <div class="studio-fields">
+        <label>本地乐谱<input type="file" id="melody-file" accept=".mid,.midi,.xml,.musicxml"></label>
+        <label>旋律声部<select id="melody-voice"></select></label>
+        <button id="melody-import" disabled>加入旋律库</button>
+      </div>
+      <small>旋律关联到上方选中的参考音频；也可以单独导入。</small>
+      <span id="melody-import-status" role="status"></span>
+    </details></div>
+    
+    <section id="singing-instrument" hidden aria-labelledby="sing-title">
+      <div class="sing-head"><h2 id="sing-title">我的演唱音高</h2><span>最近 8 秒</span></div>
+      <div class="sing-readings">
+        <strong id="sing-note" aria-label="当前音名">—</strong>
+        <div><output id="sing-hz" aria-label="麦克风频率">—</output> Hz</div>
+        <div><output id="sing-cents" aria-label="相对最近标准音的偏差">—</output> cents <small id="sing-nearest"></small></div>
+      </div>
+      <p id="sing-empty"><span data-icon="pitch"></span>开始演唱后，这里会显示实时音高曲线</p>
+      <canvas id="singing-chart" aria-label="最近八秒的麦克风音高，静音处断开"></canvas>
+
+    </section>
+    <p id="sing-headphones" class="step-help" hidden>建议戴耳机。外放的伴奏也可能进入麦克风。</p>
+    <div class="studio-record">
+      <button id="take-start">● 录音</button
+      ><button id="check-level" type="button">试唱测电平 · 6 秒</button>
+      <button id="take-pause" hidden>暂停</button> <button id="take-end" disabled>结束演唱</button>
+      <time id="take-clock" aria-label="录音时长" hidden>00:00</time>
+    </div>
+    <div id="check-meter" hidden><progress max="6" value="0" aria-label="试唱进度"></progress> <span></span></div>
+    <p id="studio-status" role="status"></p>
+    <section id="draft-review" hidden aria-label="试听本次演唱"><h2>试听本次演唱</h2>
+      <p id="draft-duration"></p>
+      <label class="draft-title">录音名称 <input id="draft-name" maxlength="240" autocomplete="off"></label>
+      <div id="draft-tracks"></div>
+      <div id="draft-progress" role="status" hidden><progress aria-label="处理录音"></progress><span></span></div>
+      <div class="actions"><button id="draft-save" class="primary">保存到我的录音</button> <button id="draft-discard">放弃录音</button></div>
+      <div id="draft-wav-export" class="actions" hidden></div>
+    </section>
+    <div id="saved-actions" class="actions" hidden><button id="saved-report">查看刚保存的练习报告</button> <button id="saved-compare">旋律对比</button></div>
+  </div>
+  <div class="panel studio-panel">
+    <h2>录音回放</h2>
+    <div class="studio-fields">
+      <label
+        >历史练习<select id="saved-sessions">
+          <option value="">选择一次练习</option>
+        </select></label
+      ><button id="session-export">导出</button
+      ><button id="session-delete">删除</button>
+    </div>
+    <div id="session-player" hidden>
+      <figure id="replay-wave" hidden><figcaption></figcaption><canvas width="960" height="88" aria-label="录音波形，点击定位"></canvas></figure>
+      <div class="studio-play recording-transport">
+        <button id="session-play" class="primary">播放</button>
+        <input type="range" id="session-seek" min="0" step=".01" value="0" aria-label="录音播放位置">
+        <output id="session-time"></output>
+        <div id="saved-wav-export" hidden></div>
+      </div>
+      <div id="session-listening" class="recording-loop" hidden>
+        <label><input type="checkbox" id="loop-on"> 选段循环</label>
+        <div class="loop-range">
+          <label>从 <input type="number" id="loop-in" step=".01"> 秒</label>
+          <label>到 <input type="number" id="loop-out" step=".01"> 秒</label>
+        </div>
+      </div>
+      <details id="recording-mix"><summary>调混音</summary>
+      <div id="simple-mix" hidden>
+        <div class="mix-toolbar"><button id="auto-mix" type="button">智能混音</button><div id="recording-style"></div>
+          <label>试听方式 <select id="listen-mode"><option value="mix">完整混音</option><option value="solo">原始人声独听</option></select></label>
+        </div>
+        <small id="auto-mix-result" role="status"></small>
+        <div id="session-balance"></div><div id="session-mix-actions" data-mix-actions></div>
+        <small id="mix-edit-status" role="status"></small>
+      </div>
+      <details id="track-trims"><summary>分轨音量</summary>
+      <div class="studio-mix">
+        <label
+          >参考音轨 <input type="checkbox" id="reference-mute" /> 静音
+          <input
+            id="reference-volume"
+            aria-label="参考音量"
+            type="range"
+            min="0"
+            max="1"
+            step=".01"
+            value="1"
+        /></label>
+        <label
+          ><span id="replay-label">我的演唱</span> <span id="replay-mute-control"><input type="checkbox" id="microphone-mute" /> 静音</span>
+          <input
+            id="microphone-volume"
+            aria-label="演唱音量"
+            type="range"
+            min="0"
+            max="1"
+            step=".01"
+            value="1"
+        /></label>
+        <label id="backing-control" hidden>伴奏音量 <input type="range" id="backing-gain" min="0" max="2" step=".001"><output></output></label>
+        <label id="room-fader" hidden>人声混响 <input id="session-room" type="range" min="0" max=".20" step=".001"><output></output></label>
+      </div>
+      </details>
+      <div id="recording-modes" class="studio-fields" hidden>
+        <div id="session-spatial"></div>
+        <details id="hybrid-advanced"><summary>专业调音</summary><div class="studio-fields"></div><small>主输出采用联动峰值保护，目标上限 −1 dBTP。</small></details>
+      </div>
+      </details>
+      <audio id="reference-replay" preload="auto"></audio
+      ><audio id="microphone-replay" preload="auto"></audio>
+      <nav class="report-switch" aria-label="Session 视图">
+        <button type="button" id="show-history" aria-pressed="true">回放曲线</button>
+        <button type="button" id="show-report" aria-pressed="false">练习报告</button>
+        <button type="button" id="show-melody" aria-pressed="false">旋律对比</button>
+      </nav>
+      <canvas
+        id="session-chart"
+        aria-label="回放位置前八秒的演唱音高与参考候选"
+      ></canvas>
+    </div>
+  </div>
+</section>

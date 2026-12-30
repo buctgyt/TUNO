@@ -1,0 +1,97 @@
+<section
+  id="melody-panel"
+  class="vocal-report"
+  aria-label="目标旋律对比"
+  hidden
+>
+  <div class="section-head">
+    <h2>旋律对比</h2>
+    <span id="melody-state" role="status"></span>
+  </div>
+  <div id="session-score-slot"></div>
+  <div id="session-stems"></div>
+  <label
+    >目标旋律<select id="melody-choice">
+      <option value="">选择曲库旋律</option>
+    </select></label
+  >
+  <div id="melody-editor" hidden>
+    <div class="studio-fields">
+      <label
+        >参考起点（录音时间，秒）<input
+          id="melody-offset"
+          type="number"
+          step="any"
+      /></label>
+      <label
+        >速度倍率（2× 为两倍速）<input
+          id="melody-speed"
+          type="number"
+          step="any"
+      /></label>
+      <label
+        ><span>时间对齐</span
+        ><span
+          ><input type="checkbox" id="melody-confirm" /> 已回听确认</span
+        ></label
+      >
+      <button id="melody-save">保存到本次录音</button>
+    </div>
+    <details>
+      <summary>评价阈值与统计口径</summary>
+      <div class="studio-fields">
+        <label>音准容差（¢）<input type="number" id="melody-cents" /></label>
+        <label>错音起点（¢）<input type="number" id="melody-wrong" /></label>
+        <label
+          >起音容差（ms）<input type="number" id="melody-rhythmMs"
+        /></label>
+        <label
+          >最低有效覆盖（0–1）<input
+            type="number"
+            step=".01"
+            id="melody-minCoverage"
+        /></label>
+        <label
+          >首尾各剔除（ms）<input type="number" id="melody-edgeMs"
+        /></label>
+      </div>
+      <p>
+        音高命中率和漏唱率以可评价目标音为分母，音准取音段中位数。漏唱表示目标音内未检出有效
+        音高。起音命中率只统计有唯一可匹配起音的目标。覆盖率按对齐且有完整观测的目标内部累计有效时长，包含滑音和短时发声。每侧最多剔除音符时长的
+        20%。
+      </p>
+    </details>
+    <p id="melody-summary" aria-live="polite"></p>
+    <p id="melody-labels"></p>
+    <canvas
+      id="melody-chart"
+      aria-label="目标音段、原唱参考与我的演唱，竖线为回放位置"
+    ></canvas>
+    <small
+      >横条表示目标音段，虚线表示原唱参考，实线表示我的演唱。点击音段定位。</small
+    >
+    <p id="melody-markers"></p>
+    <div class="report-table">
+      <table>
+        <thead>
+          <tr>
+            <th>目标音</th>
+            <th>开始 / 秒</th>
+            <th>实际 Hz</th>
+            <th>中位偏差 ¢</th>
+            <th>稳定性 MAD ¢</th>
+            <th>有效覆盖</th>
+            <th>起音偏差 ms</th>
+            <th>音高 / 节奏</th>
+            <th>对齐待确认</th>
+          </tr>
+        </thead>
+        <tbody id="melody-rows"></tbody>
+      </table>
+    </div>
+    <div class="report-paging">
+      <button id="melody-prev">上一页</button><span id="melody-page"></span
+      ><button id="melody-next">下一页</button>
+    </div>
+  </div>
+</section>

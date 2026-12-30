@@ -1,0 +1,126 @@
+.studio {
+  display: grid;
+  gap: 14px;
+  margin: 14px 0;
+}
+#draft-tracks canvas {width:100%; height:88px; background:var(--surface); border-radius:6px}
+.mix-gains {display:flex; gap:20px; flex-wrap:wrap}
+.mix-gains label {flex:1; min-width:140px}
+.studio-panel {
+  padding: 19px 22px;
+  display: grid;
+  gap: 14px;
+}
+.studio-panel h2 {
+  margin: 0;
+}
+.studio-fields,
+.studio-record,
+.studio-play,
+.studio-mix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+.studio-panel label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.studio-fields label:first-child {
+  flex: 1;
+  min-width: 190px;
+}
+.studio-panel input:not([type='checkbox'], [type='range']),
+.studio-panel select {
+  min-width: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.studio-panel button {
+  font-size: 13px;
+}
+.studio-record {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+#take-start {
+  color: var(--error);
+  border-color: var(--error);
+}
+.studio[data-phase='recording'] #take-start {
+  background: var(--error);
+  opacity: 1;
+}
+#library-player {
+  width: 100%;
+  height: 38px;
+  color-scheme: inherit;
+}
+#studio-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.studio-play {
+  align-items: center;
+  margin-top: 14px;
+}
+.studio-play input {
+  flex: 1;
+  min-width: 100px;
+}
+.studio-mix label {
+  display: flex;
+  align-items: center;
+}
+.studio-mix input[type='range'] {
+  width: 80px;
+}
+.studio-panel input[type='range'],
+.studio-panel input[type='checkbox'] {
+  accent-color: var(--accent);
+}
+#session-chart {
+  display: block;
+  width: 100%;
+  height: 180px;
+  margin-top: 8px;
+}
+#session-time {
+  font-variant-numeric: tabular-nums;
+}
+.report-switch,.report-paging,#review-items {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.report-switch button[aria-pressed=true],.selected-note {color:var(--accent);border-color:var(--accent)}
+.vocal-report {border-top:1px solid var(--line);padding-top:16px}
+.vocal-report [hidden],.vocal-report[hidden]{display:none}
+.vocal-summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:16px}
+.vocal-summary>div {background:var(--surface);border-radius:8px;padding:14px;display:grid;align-content:start;gap:6px}
+.vocal-summary strong {font-size:1.45rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.vocal-report small,#report-status,#report-extremes {color:var(--muted);font-size:12px}
+.vocal-report h3 {margin:18px 0 10px}
+#pitch-distribution {display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:6px 18px}
+#pitch-distribution div {display:grid;grid-template-columns:38px 1fr 50px;align-items:center;gap:5px;font-size:12px}
+#pitch-distribution span {background:var(--grid)} #pitch-distribution i {display:block;background:var(--accent);height:6px}
+#note-timeline {width:100%;height:105px;display:block;background:var(--surface);cursor:pointer}
+.report-table {overflow:auto;max-width:100%;margin-top:14px}
+.vocal-report table {width:100%;border-collapse:collapse;font-size:12px}
+.vocal-report th,.vocal-report td {padding:8px 6px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.vocal-report th {color:var(--muted);font-weight:500}
+#melody-chart {display:block;width:100%;height:165px;background:var(--surface);cursor:pointer}
+#melody-panel label,#melody-panel details,.melody-import .studio-fields {margin:10px 0}
+#melody-panel input[type=number] {width:8em}
+#melody-panel summary,.melody-import summary {cursor:pointer;color:var(--muted)}
+#melody-summary {font-variant-numeric:tabular-nums;color:var(--accent)}
+#melody-import-status,#melody-labels,#melody-markers,#melody-state {font-size:12px;color:var(--muted)}
+.vocal-stems summary {cursor:pointer;color:var(--muted)}
+.vocal-stems audio,.vocal-stems progress,.vocal-stems canvas {width:100%;margin:8px 0}
+.vocal-stems canvas {background:var(--surface);cursor:crosshair}
+.vocal-stems .stem-binding {display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+.vocal-stems [hidden] {display:none}
